@@ -1,0 +1,2 @@
+const filterButtons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.project')],empty=document.getElementById('empty');
+filterButtons.forEach(button=>button.addEventListener('click',()=>{filterButtons.forEach(item=>item.classList.toggle('active',item===button));let visible=0;for(const card of cards){const show=button.dataset.filter==='all'||card.dataset.category===button.dataset.filter;card.hidden=!show;if(show)visible++}empty.hidden=visible>0}));
